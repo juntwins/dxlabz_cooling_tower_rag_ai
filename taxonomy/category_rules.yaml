@@ -1,0 +1,7 @@
+category_allowed_card_types:
+  failure_modes:
+    - failure_mode
+  components:
+    - component
+  performance:
+    - performance_indicator

@@ -1,0 +1,15 @@
+anthropic==0.120.0
+chromadb==1.5.9
+google-generativeai==0.8.6
+langchain-chroma==1.1.0
+langchain-community==0.4.2
+langchain-core==1.5.1
+langchain-huggingface==1.2.2
+langchain-ollama==1.1.0
+langchain-text-splitters==1.1.2
+openai==2.48.0
+pypdf==6.14.2
+python-dotenv==1.2.2
+PyYAML==6.0.3
+sentence-transformers==5.6.1
+streamlit==1.60.0

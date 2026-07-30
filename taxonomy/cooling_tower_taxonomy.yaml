@@ -1,0 +1,257 @@
+domain: combined_cycle_power_plant_cooling_tower
+version: v0.1
+
+description: >
+  This taxonomy defines the knowledge acquisition scope for cooling towers
+  used in combined-cycle power plants. It guides seed concept generation,
+  teacher question generation, validation, concept card construction, and
+  later RAG-based question answering.
+
+system_context:
+  plant_type: combined_cycle_power_plant
+  target_equipment: cooling_tower
+  target_user:
+    - operator
+    - maintenance_engineer
+    - plant_engineer
+  target_tasks:
+    - explain_basic_principles
+    - answer_operator_questions
+    - identify_failure_modes
+    - infer_possible_root_causes
+    - suggest_diagnostic_checks
+    - suggest_maintenance_actions
+  excluded_tasks:
+    - direct_closed_loop_control
+    - automatic_operation_command
+    - final_safety_decision
+
+equipment_structure:
+  main_systems:
+    - id: heat_transfer_section
+      name: Heat Transfer Section
+      typical_components:
+        - fill
+        - water_distribution_nozzles
+        - drift_eliminator
+        - louvers
+
+    - id: air_flow_system
+      name: Air Flow System
+      typical_components:
+        - fan
+        - fan_motor
+        - gear_reducer
+        - fan_blades
+        - inlet_louvers
+
+    - id: water_circulation_system
+      name: Water Circulation System
+      typical_components:
+        - hot_water_inlet
+        - cold_water_basin
+        - circulating_water_pump
+        - distribution_header
+        - makeup_water_line
+        - blowdown_line
+
+    - id: instrumentation_control
+      name: Instrumentation and Control
+      typical_components:
+        - hot_water_temperature_sensor
+        - cold_water_temperature_sensor
+        - wet_bulb_temperature_sensor
+        - basin_level_sensor
+        - vibration_sensor
+        - fan_speed_signal
+        - motor_current_signal
+
+categories:
+  - id: fundamentals
+    name: Fundamentals
+    purpose: >
+      Basic principles, terminology, and physical mechanisms of cooling towers.
+    seed_generation:
+      objective: comprehensive
+      scope:
+        - basic_terms
+        - heat_transfer_principles
+        - evaporation_principles
+        - psychrometric_limits
+        - air_water_contact_mechanisms
+      expected_seed_examples:
+        - evaporative_cooling
+        - wet_bulb_temperature
+        - cooling_tower_approach
+        - cooling_tower_range
+        - heat_rejection
+
+  - id: performance
+    name: Performance
+    purpose: >
+      Performance indicators, degradation patterns, and interpretation of
+      cooling tower operating condition.
+    seed_generation:
+      objective: comprehensive
+      scope:
+        - performance_indicators
+        - abnormal_performance_patterns
+        - degradation_trends
+        - operating_parameter_relationships
+      expected_seed_examples:
+        - high_approach
+        - low_range
+        - high_cold_water_temperature
+        - reduced_heat_rejection
+        - poor_cooling_efficiency
+
+  - id: components
+    name: Components
+    purpose: >
+      Major cooling tower equipment, subcomponents, and their operational roles.
+    seed_generation:
+      objective: comprehensive
+      scope:
+        - major_components
+        - subcomponents
+        - component_functions
+        - common_component_failures
+        - inspection_points
+      expected_seed_examples:
+        - fan
+        - fill
+        - nozzle
+        - drift_eliminator
+        - cold_water_basin
+        - gear_reducer
+        - fan_motor
+
+  - id: operating_conditions
+    name: Operating Conditions
+    purpose: >
+      Normal and abnormal operating states relevant to combined-cycle power
+      plant cooling tower operation.
+    seed_generation:
+      objective: comprehensive
+      scope:
+        - seasonal_operation
+        - load_dependent_operation
+        - ambient_condition_effects
+        - fan_operation_patterns
+        - water_flow_variation
+      expected_seed_examples:
+        - summer_operation
+        - winter_operation
+        - high_humidity_operation
+        - partial_load_operation
+        - fan_sequencing
+
+  - id: failure_modes
+    name: Failure Modes
+    purpose: >
+      Observable abnormal symptoms, degradation modes, and equipment failures.
+    seed_generation:
+      objective: exhaustive
+      scope:
+        - operator_observable_symptoms
+        - equipment_failure_modes
+        - performance_degradation_modes
+        - mechanical_abnormalities
+        - water_distribution_abnormalities
+      expected_seed_examples:
+        - high_approach
+        - fan_vibration
+        - nozzle_clogging
+        - fill_fouling
+        - scaling
+        - biological_growth
+        - motor_overcurrent
+        - gearbox_overheating
+        - excessive_drift
+
+  - id: root_causes
+    name: Root Causes
+    purpose: >
+      Underlying physical, mechanical, chemical, operational, and instrumentation
+      causes of cooling tower problems.
+    seed_generation:
+      objective: comprehensive
+      scope:
+        - thermal_causes
+        - mechanical_causes
+        - water_quality_causes
+        - airflow_causes
+        - instrumentation_causes
+        - operational_causes
+      expected_seed_examples:
+        - insufficient_airflow
+        - uneven_water_distribution
+        - scaling_deposit
+        - fill_blockage
+        - sensor_drift
+        - poor_water_quality
+        - mechanical_wear
+
+  - id: diagnostics
+    name: Diagnostics
+    purpose: >
+      Inspection, measurement, troubleshooting, and verification methods.
+    seed_generation:
+      objective: comprehensive
+      scope:
+        - sensor_verification
+        - temperature_trend_analysis
+        - visual_inspection
+        - vibration_check
+        - water_quality_analysis
+        - component_inspection
+      expected_seed_examples:
+        - temperature_trend_check
+        - wet_bulb_verification
+        - fan_status_check
+        - vibration_analysis
+        - nozzle_inspection
+        - water_quality_analysis
+
+  - id: maintenance_repair
+    name: Maintenance and Repair
+    purpose: >
+      Preventive maintenance, corrective actions, cleaning, repair, and
+      component replacement methods.
+    seed_generation:
+      objective: comprehensive
+      scope:
+        - preventive_maintenance
+        - corrective_maintenance
+        - cleaning_methods
+        - component_replacement
+        - calibration
+        - water_treatment_actions
+      expected_seed_examples:
+        - fill_cleaning
+        - nozzle_cleaning
+        - fan_balancing
+        - gearbox_maintenance
+        - basin_cleaning
+        - sensor_calibration
+
+  - id: operational_consequences
+    name: Operational Consequences
+    purpose: >
+      Effects of cooling tower degradation on condenser vacuum, plant heat rate,
+      output, reliability, water usage, and safety.
+    seed_generation:
+      objective: comprehensive
+      scope:
+        - condenser_performance_impact
+        - plant_efficiency_impact
+        - output_impact
+        - auxiliary_power_impact
+        - reliability_impact
+        - safety_and_environmental_impact
+      expected_seed_examples:
+        - condenser_vacuum_degradation
+        - plant_output_loss
+        - heat_rate_increase
+        - increased_auxiliary_power
+        - reduced_reliability

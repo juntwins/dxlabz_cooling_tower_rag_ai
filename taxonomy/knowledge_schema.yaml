@@ -1,0 +1,47 @@
+schema_version: v0.1
+domain: combined_cycle_power_plant_cooling_tower
+
+concept_card_types:
+  failure_mode:
+    required_fields:
+      - concept_id
+      - name
+      - category
+      - definition
+      - observable_symptoms
+      - possible_causes
+      - failure_mechanism
+      - related_components
+      - related_operating_parameters
+      - diagnostic_methods
+      - maintenance_actions
+      - operational_consequences
+      - uncertainty_notes
+
+  component:
+    required_fields:
+      - concept_id
+      - name
+      - category
+      - function
+      - normal_operating_condition
+      - common_failures
+      - degradation_mechanisms
+      - inspection_methods
+      - maintenance_actions
+      - related_failure_modes
+      - uncertainty_notes
+
+  performance_indicator:
+    required_fields:
+      - concept_id
+      - name
+      - category
+      - definition
+      - formula
+      - normal_interpretation
+      - abnormal_patterns
+      - related_operating_parameters
+      - diagnostic_use
+      - related_failure_modes
+      - uncertainty_notes
